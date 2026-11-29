@@ -77,9 +77,9 @@ For each net, decide which block each of its pins will be in. That decides how i
    `MCU`, `SENSOR`, `STATUS LED`. A path's parts go in one block (a driver and its motor
    connector, a USB connector and its ESD chip). A connector that is the board's output (a VOUT
    header) gets a block of its own, so it lands at the right end of the flow.
-3. A supply Tidy doesn't know by name (it knows VIN, VBUS, VBAT, 3V3, 5V, +12V, VCC, VM and the
-   like): `edit_net draw_as "port"` on it now (VOUT, VSYS, VLOAD), so it reaches its capacitors
-   and connector by ports like the other rails.
+3. Supplies are drawn as ports when Tidy knows them: by name (VIN, VBUS, VBAT, 3V3, 5V, +12V, VCC,
+   VM, VSYS and the like) or as a converter's output past its diode or inductor once named (VOUT).
+   For any other supply (an LDO's output named VOUT, a VLOGIC), `edit_net draw_as "port"` now.
 4. `tidy_schematic whole_sheet` on a new design; on an existing one, `blocks` with only the blocks
    you made or changed (with neither it tidies nothing). Tidy the whole sheet of a user's
    drawing only when they ask.
@@ -88,10 +88,10 @@ For each net, decide which block each of its pins will be in. That decides how i
    along the top, supporting blocks (reset and boot, LEDs, sensors, battery) below the block they
    connect to. Repeated stages (channels, identical drivers) side by side in one row, drawn alike.
    Aim for a compact rectangle about 1.4 times as wide as tall, `gap` 0.6.
-6. `edit_sheet fit_page`. A design under about 40 parts belongs on A4: if it picks A3 or larger,
-   set `page_size` A4, rearrange so the blocks fit inside the frame with the bottom-right corner
-   free for the title block, and centre with `edit_sheet move_all`. A small drawing on a big page
-   prints too small to read.
+6. `edit_sheet fit_page`, last. It picks the smallest page that holds the drawing, and packs the
+   blocks onto A4 in your order rather than growing to A3. If it still says A3 for a design under
+   about 40 parts, a block is too big: split it. A small drawing on a big page prints too small to
+   read.
 7. `update_project` with revision "A" and a one-line description (the title block shows both).
 
 Big designs (about 40+ parts) or standalone sections go on sheets of their own: see
@@ -113,7 +113,7 @@ This step is what separates a professional drawing from a passable one: never sk
 | Flow running backwards (output connector on the left, the battery between input and charger) | move parts to the right blocks, `arrange_blocks` |
 | A power port pointing sideways | `update_component rotation` on the part it hangs from, supply up and ground down; don't tidy that block again |
 | A supply drawn as net labels | `edit_net draw_as "port"`, tidy its blocks |
-| The drawing small on its page, big gaps, rows of very uneven height | `arrange_blocks` into a compact rectangle, `edit_sheet fit_page` |
+| The drawing small on its page, big gaps, rows of very uneven height | `arrange_blocks` into a compact rectangle, then `edit_sheet fit_page` |
 
 Also `look` at each block up close once (`refs`: its main part and neighbours, detail "high"):
 crowded labels, a value on a wire, ports over each other are too small to see whole.
