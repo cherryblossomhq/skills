@@ -59,10 +59,20 @@ the directory's scan holds a plugin that passes along anything credential-shaped
 
 ## Skills
 
-- A skill is a workflow around the MCP tools, not a copy of their rules. The server sends its
-  instructions (the design guide Sakura is given) to every assistant that connects, and they live in
-  the Cherry Blossom monorepo (`packages/editor/src/ai/designGuide.ts`). A rule copied here drifts
-  from that one.
+- The skills hold the design guide for an assistant. The server's instructions are a short summary
+  (`packages/editor/src/mcp/instructions.ts` in the monorepo, held under 3,700 characters), because
+  Claude Code reads only the first 4,096 characters of a server's instructions: the server used to
+  send Sakura's whole guide, 23,837 characters, and assistants read the session rules and half the
+  net rules of it. Each tool's description holds that tool's own rules, so a skill doesn't repeat
+  them. The guide's source is Sakura's prompt (`packages/editor/src/ai/designGuide.ts`): a rule
+  changed there is a rule to change here.
+- The drawing standard in `design-a-board` (plan the nets, wire inside a block and name only what
+  travels, rails as ports, signal order, A4, the review checklist) was measured, not guessed: in
+  November 2026 Sonnet agents drew the same boards under different instructions and a blind Opus
+  examiner scored the drawings (`packages/editor/bench/schematic` in the monorepo). Change it with a
+  run of that benchmark, not by taste.
+- Keep `SKILL.md` to the steps and the rules that change the result. Reference material goes in
+  `references/`, and the skill says when to read each file.
 - Name tools exactly as the server lists them (`packages/editor/src/mcp/tools.ts` in the monorepo).
 - Every skill says what to do when the server isn't connected: point at
   https://www.trycherryblossom.com/docs/mcp.

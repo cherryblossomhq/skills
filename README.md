@@ -9,9 +9,11 @@ them:
   from supplier data, lay out and route the board, pour copper and run checks. Every edit shows live in
   the editor.
 - **Skills**: how to go about it.
-  - `design-a-board`: from an idea or a spec to a checked schematic and, when you ask, a routed board.
-  - `route-a-board`: placement, trace widths, routing in one call and reading what's left, for a clean,
-    routed PCB.
+  - `design-a-board`: from an idea or a spec to a checked schematic that reads like a professional
+    drawing (wires inside each block, power ports, signal flow left to right, on A4), and a routed
+    board when you ask. Also tidies an existing schematic.
+  - `route-a-board`: placement, trace widths sized for their current, routing in one call and
+    reading what's left, for a clean, routed PCB.
   - `review-a-design`: a read-only review of an existing design, worst problem first.
 
 It works on every Cherry Blossom plan, Free included, and spends none of your Cherry Blossom AI
