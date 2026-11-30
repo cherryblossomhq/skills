@@ -122,10 +122,12 @@ Fix every defect, then look again. Repeat until a look finds none: at least two 
 
 ## 6. Finish
 
-1. Read the nets in `get_design` and rename every generated name with `edit_net rename_to` a name
-   a reader understands (FB, CHRG_N, LED_N, IN1). They come from `connect` calls made before Tidy
-   (NET3) and from nets Tidy had to label (J2_2, U1_STDBY_). Do this last: a tidy after a rename
-   draws the new name on every piece. Then `look` once more to confirm.
+1. Rename every generated name a label shows with `edit_net rename_to` a name a reader
+   understands (FB, CHRG_N, LED_N, IN1). They come from `connect` calls made before Tidy (NET3)
+   and from nets Tidy had to label (J2_2, U1_STDBY_). Leave a net `get_design` lists as
+   `Net-(R1-2)` alone: it has no name and is drawn as wire, and naming it draws labels on it. Do
+   this last: a tidy after a rename draws the new name on every piece. Then `look` once more to
+   confirm.
 2. `run_checks`. Fix every error you introduced; `set_no_connect` a pin left open on purpose. Fix
    real electrical warnings, or say why one is fine.
 3. The board, only when the user asks: follow the `route-a-board` skill.
