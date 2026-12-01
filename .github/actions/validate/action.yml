@@ -1,0 +1,23 @@
+name: Validate the plugin
+description: The agents' manifests agree with plugin.json and mcp.json, the skills meet the Agent Skills spec, and Claude Code accepts the plugin. Needs Node.
+runs:
+  using: composite
+  steps:
+    - name: Agent manifests agree with plugin.json and mcp.json
+      shell: bash
+      run: |
+        for f in .claude-plugin/plugin.json .cursor-plugin/plugin.json; do
+          jq -e --slurpfile p plugin.json --slurpfile m mcp.json '
+            ($p[0] | {name, version, description, homepage, repository, license, keywords})
+              == {name, version, description, homepage, repository, license, keywords}
+            and [.mcpServers[].url] == [$m[0].mcpServers[].url]' "$f" > /dev/null \
+            || { echo "::error file=$f::differs from plugin.json or mcp.json"; exit 1; }
+        done
+    - name: Skills meet the Agent Skills spec
+      shell: bash
+      run: |
+        pipx install skills-ref==0.1.1
+        for d in skills/*/; do agentskills validate "$d"; done
+    - name: Claude Code accepts the plugin
+      shell: bash
+      run: npx --yes @anthropic-ai/claude-code plugin validate --strict .
