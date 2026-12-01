@@ -63,7 +63,7 @@ the directory's scan holds a plugin that passes along anything credential-shaped
 
 **Don't edit `skills/` by hand.** Each skill is written by Cherry Blossom's MCP server from its guides
 (`packages/editor/src/mcp/guides.ts` in the monorepo, made into these files by `pluginSkills.ts`)
-and says only what it is for and to call the server's `read_guide` tool with its guide. The steps
+and is its description plus one line: call the server's `read_guide` tool with its guide. The steps
 themselves are the server's, so an install of any age reads the current guide: a plugin keeps the
 skills it was installed with, and Claude Code updates a plugin from a marketplace other than
 Anthropic's own only once its user turns that on. Until December 2026 the skills here held the
