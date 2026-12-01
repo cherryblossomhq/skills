@@ -49,6 +49,8 @@ Edit the root first, then the files that repeat what you changed, in the same co
 the two `plugin.json` files' metadata (name, version, description, homepage, repository, license,
 keywords) or server URLs differ from the root's, when a skill breaks the Agent Skills spec
 (`agentskills validate`, the spec's reference validator) and on `claude plugin validate --strict`.
+Those checks are one action (`.github/actions/validate`), which the `sync` workflow runs too before
+it pushes.
 
 **Adding an agent**: prefer one that reads the root files as they are; write a file of its own only
 for what Agent Plugins can't say, and add it to the table above.
@@ -57,35 +59,35 @@ The MCP server signs in with OAuth and takes no key. Give each manifest only the
 the directory's scan holds a plugin that passes along anything credential-shaped, such as
 `headers`.
 
-## Skills
+## Skills: made by the server, copied here
 
-- The skills hold the design guide for an assistant. The server's instructions are a short summary
-  (`packages/editor/src/mcp/instructions.ts` in the monorepo, held under 3,700 characters), because
-  Claude Code reads only the first 4,096 characters of a server's instructions: the server used to
-  send Sakura's whole guide, 23,837 characters, and assistants read the session rules and half the
-  net rules of it. Each tool's description holds that tool's own rules, so a skill doesn't repeat
-  them. The guide's source is Sakura's prompt (`packages/editor/src/ai/designGuide.ts`): a rule
-  changed there is a rule to change here.
-- The drawing standard in `design-a-board` (plan the nets, wire inside a block and name only what
-  travels, rails as ports, signal order, A4, the review checklist) was measured, not guessed: in
-  November 2026 Sonnet agents drew the same boards under different instructions and a blind Opus
-  examiner scored the drawings (`packages/editor/bench/schematic` in the monorepo). Change it with a
-  run of that benchmark, not by taste.
-- Keep `SKILL.md` to the steps and the rules that change the result. Reference material goes in
-  `references/`, and the skill says when to read each file.
-- Name tools exactly as the server lists them (`packages/editor/src/mcp/tools.ts` in the monorepo).
-- Every skill says what to do when the server isn't connected: point at
-  https://www.trycherryblossom.com/docs/mcp.
+**Don't edit `skills/` by hand.** Each skill is written by Cherry Blossom's MCP server from its guides
+(`packages/editor/src/mcp/guides.ts` in the monorepo, made into these files by `pluginSkills.ts`)
+and says only what it is for and to call the server's `read_guide` tool with its guide. The steps
+themselves are the server's, so an install of any age reads the current guide: a plugin keeps the
+skills it was installed with, and Claude Code updates a plugin from a marketplace other than
+Anthropic's own only once its user turns that on. Until December 2026 the skills here held the
+whole guide, and installs fell releases behind.
+
+- **To change what an assistant does**, change the guide in the monorepo. It is live once the
+  website deploys, with nothing to release here.
+- **To add, remove or describe a skill differently**, change `GUIDES` in the monorepo (a guide with
+  a `skill`). The website serves the files at https://www.trycherryblossom.com/api/mcp/skills, and
+  the `sync` workflow (`.github/workflows/sync.yml`) copies them once a day, deletes a skill the
+  server no longer lists, bumps the patch version, validates and pushes to `main`. Run it by hand
+  from the Actions tab to publish at once.
+- The drawing standard in the `design-a-board` guide was measured, not guessed
+  (`packages/editor/bench/schematic` in the monorepo): change it with a run of that benchmark.
 - `name` matches the directory: lowercase words and single hyphens, 64 characters at most.
-  `description` says what it does and when to use it, in at most 1024 characters. Keep `SKILL.md`
-  under 500 lines; put long reference material in `references/`.
-- Write for users who aren't engineers as well as those who are, as the product does.
+  `description` says what it does and when to use it, in at most 1024 characters. The monorepo's
+  tests hold the generated files to both.
 
 ## Releasing
 
-Bump `version` in `plugin.json`, `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` on
-every release. Claude Code keeps installed copies on the version they have until it changes, so a
-skill edit without a bump never reaches them.
+The `sync` workflow releases what the server changed. Anything else (the manifests, the README, a
+logo) is released by hand: bump `version` in `plugin.json`, `.claude-plugin/plugin.json` and
+`.cursor-plugin/plugin.json`. Claude Code keeps installed copies on the version they have until it
+changes.
 
 Listings in the vendors' directories are submitted by hand:
 

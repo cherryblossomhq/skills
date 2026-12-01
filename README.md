@@ -16,6 +16,9 @@ them:
     reading what's left, for a clean, routed PCB.
   - `review-a-design`: a read-only review of an existing design, worst problem first.
 
+The skills read their steps from Cherry Blossom's server, so your assistant follows the current guide
+even if you never update the plugin.
+
 It works on every Cherry Blossom plan, Free included, and spends none of your Cherry Blossom AI
 credits: the tools run on Cherry Blossom and the model on your own subscription. You sign in from the
 assistant the first time it uses the server. There is no API key.

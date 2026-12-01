@@ -1,0 +1,68 @@
+name: Sync skills
+
+# The skills are made by Cherry Blossom's MCP server from its guides (packages/editor/src/mcp/guides.ts in the monorepo). Each
+# says what it is for and to call read_guide, so the steps are the server's and current whatever version is installed. Once a
+# day this copies them from production, and when they changed (a skill added, removed or described differently) releases a
+# patch version: Claude Code keeps an install on its version until the version changes.
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Copy the skills from the server
+        run: |
+          json="$RUNNER_TEMP/skills.json"
+          curl -fsSL --retry 3 --retry-delay 10 https://www.trycherryblossom.com/api/mcp/skills -o "$json"
+          paths=$(jq -r '.files | keys[]' "$json")
+          [ -n "$paths" ] || { echo "::error::the server listed no skills"; exit 1; }
+          rm -rf skills
+          while IFS= read -r p; do
+            [[ "$p" =~ ^skills/[a-z0-9]+(-[a-z0-9]+)*/SKILL\.md$ ]] || { echo "::error::unexpected path: $p"; exit 1; }
+            mkdir -p "$(dirname "$p")"
+            jq -j --arg p "$p" '.files[$p]' "$json" > "$p"
+          done <<< "$paths"
+      - name: See what changed
+        id: diff
+        run: |
+          git add -A skills
+          if git diff --cached --quiet; then
+            echo "The skills are the server's already."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bump the patch version
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          v=$(jq -r .version plugin.json | awk -F. '{ printf "%d.%d.%d", $1, $2, $3 + 1 }')
+          for f in plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json; do
+            sed -i -E "s/^  \"version\": \"[^\"]+\"/  \"version\": \"$v\"/" "$f"
+            [ "$(jq -r .version "$f")" = "$v" ] || { echo "::error file=$f::version not bumped"; exit 1; }
+          done
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - if: steps.diff.outputs.changed == 'true'
+        uses: ./.github/actions/validate
+      - name: Release
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Skills from the server; v$VERSION"
+          git push
