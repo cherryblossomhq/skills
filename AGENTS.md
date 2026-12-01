@@ -76,6 +76,9 @@ whole guide, and installs fell releases behind.
   the `sync` workflow (`.github/workflows/sync.yml`) copies them once a day, deletes a skill the
   server no longer lists, bumps the patch version, validates and pushes to `main`. Run it by hand
   from the Actions tab to publish at once.
+- Skills that send the agent to the guide were measured against skills that held it, in December
+  2026: they drew as well (24 runs each, blind Opus examiner), so nothing is lost by keeping the
+  steps on the server.
 - The drawing standard in the `design-a-board` guide was measured, not guessed
   (`packages/editor/bench/schematic` in the monorepo): change it with a run of that benchmark.
 - `name` matches the directory: lowercase words and single hyphens, 64 characters at most.
