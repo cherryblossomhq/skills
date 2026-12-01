@@ -8,16 +8,13 @@ them:
   own copilot, designs with. Your assistant can create projects, build and wire schematics, make parts
   from supplier data, lay out and route the board, pour copper and run checks. Every edit shows live in
   the editor.
-- **Skills**: how to go about it.
-  - `design-a-board`: from an idea or a spec to a checked schematic that reads like a professional
-    drawing (wires inside each block, power ports, signal flow left to right, on A4), and a routed
-    board when you ask. Also tidies an existing schematic.
-  - `route-a-board`: placement, trace widths sized for their current, routing in one call and
-    reading what's left, for a clean, routed PCB.
-  - `review-a-design`: a read-only review of an existing design, worst problem first.
+- **A skill**: how to go about it. It has your assistant read Cherry Blossom's guide for the task:
+  designing a board from an idea or a spec to a checked schematic that reads like a professional
+  drawing, and a routed board when you ask; placing and routing a PCB; or a read-only review of an
+  existing design, worst problem first.
 
-The skills read their steps from Cherry Blossom's server, so your assistant follows the current guide
-even if you never update the plugin.
+The guides are on Cherry Blossom's server, so your assistant follows the current one even if you
+never update the plugin.
 
 It works on every Cherry Blossom plan, Free included, and spends none of your Cherry Blossom AI
 credits: the tools run on Cherry Blossom and the model on your own subscription. You sign in from the

@@ -61,18 +61,19 @@ the directory's scan holds a plugin that passes along anything credential-shaped
 
 ## Skills: made by the server, copied here
 
-**Don't edit `skills/` by hand.** Each skill is written by Cherry Blossom's MCP server from its guides
-(`packages/editor/src/mcp/guides.ts` in the monorepo, made into these files by `pluginSkills.ts`)
-and is its description plus one line: call the server's `read_guide` tool with its guide. The steps
-themselves are the server's, so an install of any age reads the current guide: a plugin keeps the
+**Don't edit `skills/` by hand.** The plugin has one skill, written by Cherry Blossom's MCP server
+(`packages/editor/src/mcp/pluginSkills.ts` in the monorepo): its description plus one line, call
+the server's `read_guide` tool with the guide for the task. It is one rather than one a task
+because an agent keeps every skill's description in its context all session. The steps
+themselves are the server's guides, so an install of any age reads the current one: a plugin keeps the
 skills it was installed with, and Claude Code updates a plugin from a marketplace other than
 Anthropic's own only once its user turns that on. Until December 2026 the skills here held the
 whole guide, and installs fell releases behind.
 
 - **To change what an assistant does**, change the guide in the monorepo. It is live once the
   website deploys, with nothing to release here.
-- **To add, remove or describe a skill differently**, change `GUIDES` in the monorepo (a guide with
-  a `skill`). The website serves the files at https://www.trycherryblossom.com/api/mcp/skills, and
+- **To describe the skill differently**, change `PLUGIN_SKILL` in the monorepo. The website serves
+  the files at https://www.trycherryblossom.com/api/mcp/skills, and
   the `sync` workflow (`.github/workflows/sync.yml`) copies them once a day, deletes a skill the
   server no longer lists, bumps the patch version, validates and pushes to `main`. Run it by hand
   from the Actions tab to publish at once.
