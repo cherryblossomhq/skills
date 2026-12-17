@@ -1,5 +1,5 @@
 name: Validate the plugin
-description: The agents' manifests agree with plugin.json and mcp.json, the skills meet the Agent Skills spec, and Claude Code accepts the plugin. Needs Node.
+description: The agents' manifests (Claude, Cursor, Codex) agree with plugin.json and mcp.json, the skills meet the Agent Skills spec, and Claude Code accepts the plugin. Needs Node.
 runs:
   using: composite
   steps:
@@ -13,6 +13,12 @@ runs:
             and [.mcpServers[].url] == [$m[0].mcpServers[].url]' "$f" > /dev/null \
             || { echo "::error file=$f::differs from plugin.json or mcp.json"; exit 1; }
         done
+        jq -e --slurpfile p plugin.json '
+          ($p[0] | {name, version, description, author, homepage, repository, license, keywords})
+            == {name, version, description, author, homepage, repository, license, keywords}
+          and .interface == $p[0].extensions["com.openai"].interface
+          and .skills == "./skills/" and .mcpServers == "./mcp.json"' .codex-plugin/plugin.json > /dev/null \
+          || { echo "::error file=.codex-plugin/plugin.json::differs from plugin.json"; exit 1; }
     - name: Skills meet the Agent Skills spec
       shell: bash
       run: |

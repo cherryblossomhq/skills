@@ -20,8 +20,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - name: Copy the skills from the server
@@ -51,7 +51,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           v=$(jq -r .version plugin.json | awk -F. '{ printf "%d.%d.%d", $1, $2, $3 + 1 }')
-          for f in plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json; do
+          for f in plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
             sed -i -E "s/^  \"version\": \"[^\"]+\"/  \"version\": \"$v\"/" "$f"
             [ "$(jq -r .version "$f")" = "$v" ] || { echo "::error file=$f::version not bumped"; exit 1; }
           done
