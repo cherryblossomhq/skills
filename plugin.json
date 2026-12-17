@@ -20,7 +20,7 @@
         "longDescription": "Cherry Blossom is a schematic and PCB editor in the browser. This plugin connects your assistant to your Cherry Blossom projects with the tools Cherry Blossom's own copilot designs with: create projects, build and wire schematics, make parts from supplier data, lay out and route the board, pour copper and run checks. Every edit shows live in the editor. It works on every plan, Free included, and spends none of your Cherry Blossom AI credits.",
         "developerName": "Cherry Blossom",
         "category": "Productivity",
-        "capabilities": [],
+        "capabilities": ["Interactive", "Read", "Write"],
         "defaultPrompt": [
           "Make a new Cherry Blossom project for a 555 LED blinker",
           "Review my latest Cherry Blossom board before I order it"
