@@ -51,7 +51,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           v=$(jq -r .version plugin.json | awk -F. '{ printf "%d.%d.%d", $1, $2, $3 + 1 }')
-          for f in plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
+          for f in plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json gemini-extension.json; do
             sed -i -E "s/^  \"version\": \"[^\"]+\"/  \"version\": \"$v\"/" "$f"
             [ "$(jq -r .version "$f")" = "$v" ] || { echo "::error file=$f::version not bumped"; exit 1; }
           done
