@@ -45,6 +45,14 @@ An admin can add it for a team: **Dashboard → Plugins & MCPs → Add Marketpla
 with `https://github.com/cherryblossomhq/skills`. To try it alone, clone this repo into
 `~/.cursor/plugins/local/cherryblossom` and run **Developer: Reload Window**.
 
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/cherryblossomhq/skills
+```
+
+It adds the MCP server and the skill. Gemini CLI signs you in the first time it connects; `/mcp auth cherryblossom` signs in again.
+
 ### Any other agent
 
 The skills follow the [Agent Skills](https://agentskills.io) format, which most coding agents read:
