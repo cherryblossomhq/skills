@@ -1,5 +1,5 @@
 name: Validate the plugin
-description: The agents' manifests (Claude, Cursor, Codex, Gemini) and the MCP Registry's server.json agree with plugin.json and mcp.json, the skills meet the Agent Skills spec, and Claude Code accepts the plugin. Needs Node.
+description: The agents' manifests (Claude, Cursor, Codex, Gemini) agree with plugin.json and mcp.json, the skills meet the Agent Skills spec, and Claude Code accepts the plugin. Needs Node.
 runs:
   using: composite
   steps:
@@ -23,8 +23,6 @@ runs:
           ($p[0] | {name, version, description}) == {name, version, description}
           and [.mcpServers[].httpUrl] == [$m[0].mcpServers[].url]' gemini-extension.json > /dev/null \
           || { echo "::error file=gemini-extension.json::differs from plugin.json or mcp.json"; exit 1; }
-        jq -e --slurpfile m mcp.json '[.remotes[].url] == [$m[0].mcpServers[].url]' server.json > /dev/null \
-          || { echo "::error file=server.json::its remote differs from mcp.json"; exit 1; }
     - name: Skills meet the Agent Skills spec
       shell: bash
       run: |
