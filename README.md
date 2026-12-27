@@ -1,5 +1,7 @@
 # Cherry Blossom for AI assistants
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cherryblossomhq-skills-ac8c9887/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cherryblossomhq-skills-ac8c9887)
+
 [Cherry Blossom](https://www.trycherryblossom.com) is a schematic and PCB editor in the browser. This
 plugin connects your AI assistant to your Cherry Blossom projects and teaches it how to design with
 them:
